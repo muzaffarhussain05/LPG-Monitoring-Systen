@@ -8,9 +8,11 @@ import Temp from './Temp';
 import Alarm from './Alarm';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+
+
 const App = () => {
     const [activeScreen, setActiveScreen] = useState('level');
-   
+
     const renderContent = () => {
         switch (activeScreen) {
             case 'level':
@@ -19,8 +21,6 @@ const App = () => {
             case 'temp':
                 return <Temp currentTemp={13} maxTemp={40} />;
 
-            case 'alarm':
-                return <Alarm />;
 
 
 
@@ -37,62 +37,51 @@ const App = () => {
             {/* Buttons */}
             <SafeAreaView>
 
-           
-            <View style={styles.buttonContainer}>
 
-                {/* Gas Level */}
-                <TouchableOpacity
-                    style={[
-                        styles.button,
-                        activeScreen === 'level' && styles.activeButton,
-                    ]}
-                    onPress={() => setActiveScreen('level')}
-                >
-                    <MaterialCommunityIcons
-                        name="gas-cylinder"
-                        size={24}
-                        color={activeScreen === 'level' ? '#fff' : '#000'}
-                    />
-                </TouchableOpacity>
 
-                {/* Temperature */}
-                <TouchableOpacity
-                    style={[
-                        styles.button,
-                        activeScreen === 'temp' && styles.activeButton,
-                    ]}
-                    onPress={() => setActiveScreen('temp')}
-                >
-                    <MaterialCommunityIcons
-                        name="temperature-celsius"
-                        size={24}
-                        color={activeScreen === 'temp' ? '#fff' : '#000'}
-                    />
-                </TouchableOpacity>
+                <View style={styles.buttonContainer}>
 
-                {/* Alarm */}
-                <TouchableOpacity
-                    style={[
-                        styles.button,
-                        activeScreen === 'alarm' && styles.activeButton,
-                    ]}
-                    onPress={() => setActiveScreen('alarm')}
-                >
-                    <MaterialIcons
-                        name="notification-important"
-                        size={24}
-                        color={activeScreen === 'alarm' ? '#fff' : '#000'}
-                    />
-                </TouchableOpacity>
+                    {/* Gas Level */}
+                    <TouchableOpacity
+                        style={[
+                            styles.button,
+                            activeScreen === 'level' && styles.activeButton,
+                        ]}
+                        onPress={() => setActiveScreen('level')}
+                    >
+                        <MaterialCommunityIcons
+                            name="gas-cylinder"
+                            size={24}
+                            color={activeScreen === 'level' ? '#fff' : '#000'}
+                        />
+                    </TouchableOpacity>
+
+                    {/* Temperature */}
+                    <TouchableOpacity
+                        style={[
+                            styles.button,
+                            activeScreen === 'temp' && styles.activeButton,
+                        ]}
+                        onPress={() => setActiveScreen('temp')}
+                    >
+                        <MaterialCommunityIcons
+                            name="temperature-celsius"
+                            size={24}
+                            color={activeScreen === 'temp' ? '#fff' : '#000'}
+                        />
+                    </TouchableOpacity>
+
+                    {/* Alarm */}
 
 
 
-            </View>
- </SafeAreaView>
+
+                </View>
+            </SafeAreaView>
             <View style={{ display: "flex", justifyContent: "center", alignItems: 'center', marginTop: 6 }}>
                 <View style={styles.content}>
                     <Text style={{ color: '#ffff', fontSize: 20, }}>{activeScreen}</Text>
-                    
+
                 </View>
             </View>
 
@@ -110,7 +99,9 @@ export default App;
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#fff',
+        backgroundColor: '#481888',
+
+
     },
 
     buttonContainer: {
